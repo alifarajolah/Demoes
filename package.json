@@ -1,0 +1,1 @@
+{"name":"demo-studio","version":"1.0.0","private":true,"type":"module","description":"Five independent Persian interactive website demos and presentation workspace","scripts":{"dev":"node server.mjs","prepare":"node prepare.mjs","test":"node test.mjs"}}

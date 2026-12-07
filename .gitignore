@@ -1,0 +1,7 @@
+.research/
+*.zip
+*.tar.gz
+.openai/deploy-state/
+.openai/source-state/
+node_modules/
+qa/

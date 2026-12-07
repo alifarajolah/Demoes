@@ -1,0 +1,85 @@
+:root{--motion-ease:cubic-bezier(.2,.8,.2,1)}
+.welcome{animation:rise-in .65s var(--motion-ease) both}
+.hero-banner{animation:rise-in .7s .08s var(--motion-ease) both}
+.section-head,.toolbar{animation:rise-in .55s .14s var(--motion-ease) both}
+.demo-card,.presentation-card{animation:card-arrive .6s var(--motion-ease) both}
+.demo-grid>:nth-child(1){animation-delay:.06s}.demo-grid>:nth-child(2){animation-delay:.13s}.demo-grid>:nth-child(3){animation-delay:.2s}.demo-grid>:nth-child(4){animation-delay:.27s}.demo-grid>:nth-child(5){animation-delay:.34s}.demo-grid>:nth-child(6){animation-delay:.41s}
+.demo-card{transition:transform .35s var(--motion-ease),border-color .3s,box-shadow .35s}
+.demo-card:hover{transform:translateY(-7px);box-shadow:0 18px 45px #0003;border-color:#789760}
+.demo-card .mini-hero img{transition:transform .7s var(--motion-ease)}
+.demo-card:hover .mini-hero img{transform:translateY(-5px) scale(1.025)}
+.art-window{animation:window-float 6.5s ease-in-out infinite}
+.art-window.back{animation:window-back-float 7.5s -2s ease-in-out infinite}
+.hero-art .art-cursor{animation:cursor-float 4s -1s ease-in-out infinite}
+.hero-banner:before{content:'';position:absolute;left:8%;top:-90px;width:340px;height:340px;background:radial-gradient(circle,#9ed07314,transparent 65%);pointer-events:none;animation:ambient-drift 13s ease-in-out infinite}
+.hero-banner:after{animation:dot-drift 24s linear infinite}
+.visual-metric{animation:metric-arrive .7s var(--motion-ease) both;transition:transform .3s var(--motion-ease),background .3s,border-color .3s}
+.visual-metric:nth-child(1){animation-delay:.2s}.visual-metric:nth-child(2){animation-delay:.32s}.visual-metric:nth-child(3){animation-delay:.44s}
+.visual-metric:hover{transform:translateY(-4px);border-color:#9fcf6c66;background:#b9f8800b}
+.visual-metric .icon{animation:icon-emerge .7s .3s var(--motion-ease) both}
+.side-link,.filter-tab,.open-demo,.button,.icon-btn,.stage-tabs button{transition:background .25s,color .25s,border-color .25s,transform .25s var(--motion-ease),box-shadow .25s}
+.side-link:hover{transform:translateX(-3px)}
+.side-link.active .site-dot{animation:active-glow 2.8s ease-in-out infinite}
+.filter-tab.active{animation:tab-select .3s var(--motion-ease)}
+.icon-btn .icon,.open-demo .icon,.button .icon,.btn .icon{transition:transform .3s var(--motion-ease)}
+.icon-btn:hover .icon{transform:rotate(-8deg) scale(1.08)}
+.open-demo:hover .icon,.button.primary:hover .icon,.btn:hover .icon{transform:scale(1.15)}
+.button:active,.open-demo:active,.btn:active,.icon-btn:active{transform:scale(.96)}
+.stage-header{animation:rise-in .4s var(--motion-ease) both}
+.stage-body{animation:demo-reveal .5s var(--motion-ease) both}
+.stage-tabs .active{animation:tab-select .3s var(--motion-ease)}
+.browser-frame{transition:width .5s var(--motion-ease),box-shadow .4s,border-radius .4s}
+.browser-frame iframe{animation:demo-reveal .5s var(--motion-ease) both}
+.presentation-dock{animation:dock-arrive .4s var(--motion-ease) both}
+.modal-backdrop{animation:overlay-in .2s ease-out both}
+.modal{animation:modal-arrive .35s var(--motion-ease) both}
+.progress-track span{transition:width .65s var(--motion-ease)}
+.presentation-devices .icon{animation:device-float 5s ease-in-out infinite}.presentation-devices .icon:nth-child(2){animation-delay:-1.6s}.presentation-devices .icon:nth-child(3){animation-delay:-3.2s}
+.home-hero .hero-text,.bama-hero h1{animation:rise-in .7s var(--motion-ease) both}
+.home-hero .hero-visual{animation:product-arrive .9s .08s var(--motion-ease) both}
+.hero-visual>img{animation:product-float 7s 1s ease-in-out infinite}
+.floating-label{animation:label-float 5s -1s ease-in-out infinite}
+.car-lineup img:nth-child(1){animation:car-arrive .7s .1s var(--motion-ease) both}.car-lineup img:nth-child(2){animation:car-arrive .8s .2s var(--motion-ease) both}.car-lineup img:nth-child(3){animation:car-arrive .9s .3s var(--motion-ease) both}
+.bama-main-search{animation:rise-in .65s .15s var(--motion-ease) both}
+.product-card,.industry-card,.project-card,.article-card,.budget-card,.category-tile,.body-type{transition:transform .35s var(--motion-ease),box-shadow .35s,border-color .35s;animation:content-arrive .5s var(--motion-ease) both}
+.product-grid>:nth-child(2),.industry-categories>:nth-child(2){animation-delay:.06s}.product-grid>:nth-child(3),.industry-categories>:nth-child(3){animation-delay:.12s}.product-grid>:nth-child(4){animation-delay:.18s}
+.product-card:hover,.industry-card:hover,.project-card:hover,.article-card:hover{transform:translateY(-5px)}
+.product-photo img,.body-type img,.category-tile img{transition:transform .55s var(--motion-ease)}
+.product-card:hover .product-photo img{transform:scale(1.07) translateY(-2px)}
+.body-type:hover img,.category-tile:hover img{transform:translateY(-4px) scale(1.04)}
+.page-header h1{animation:rise-in .5s var(--motion-ease) both}
+.product-detail,.cart-layout,.split-layout,.wizard,.success-panel{animation:content-arrive .5s var(--motion-ease) both}
+.success-icon{animation:success-pop .65s var(--motion-ease) both}
+.calculator-result .result-metric{animation:rise-in .45s var(--motion-ease) both}.calculator-result .result-metric:nth-child(3){animation-delay:.07s}.calculator-result .result-metric:nth-child(4){animation-delay:.14s}
+.estimate-bar:after{animation:estimate-mark .7s .15s var(--motion-ease) both}
+.floating-support{transition:transform .3s,box-shadow .3s}.floating-support:hover{transform:translateY(-5px) scale(1.06);box-shadow:0 10px 24px #0e33442b}
+.product-wish.active .icon{animation:heart-pop .4s var(--motion-ease)}
+.chat-message{animation:rise-in .3s var(--motion-ease) both}
+.has-ripple{position:relative;overflow:hidden;isolation:isolate}
+.interaction-ripple{position:absolute!important;border-radius:50%;background:currentColor;opacity:0;pointer-events:none;z-index:2;animation:ripple-expand .65s ease-out both}
+@keyframes rise-in{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+@keyframes card-arrive{from{opacity:0;translate:0 22px;scale:.98}to{opacity:1;translate:0 0;scale:1}}
+@keyframes metric-arrive{from{opacity:0;translate:0 13px;scale:.95}to{opacity:1;translate:0 0;scale:1}}
+@keyframes icon-emerge{from{opacity:0;transform:rotate(-20deg) scale(.6)}to{opacity:1;transform:rotate(0) scale(1)}}
+@keyframes window-float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-11px) rotate(-5deg)}}
+@keyframes window-back-float{0%,100%{transform:translateY(0) rotate(9deg)}50%{transform:translateY(8px) rotate(12deg)}}
+@keyframes cursor-float{0%,100%{transform:translate(0,0) rotate(-5deg)}50%{transform:translate(8px,-9px) rotate(2deg)}}
+@keyframes ambient-drift{0%,100%{transform:translate(0,0)}50%{transform:translate(150px,40px)}}
+@keyframes dot-drift{from{background-position:0 0}to{background-position:32px 32px}}
+@keyframes active-glow{0%,100%{box-shadow:0 0 0 0 #b9f88000}50%{box-shadow:0 0 0 5px #b9f8800a}}
+@keyframes tab-select{from{transform:scale(.94);opacity:.65}to{transform:scale(1);opacity:1}}
+@keyframes demo-reveal{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@keyframes dock-arrive{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes overlay-in{from{opacity:0}to{opacity:1}}
+@keyframes modal-arrive{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes device-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes product-arrive{from{opacity:0;transform:translateY(20px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes product-float{0%,100%{translate:0 0}50%{translate:0 -7px}}
+@keyframes label-float{0%,100%{translate:0 0}50%{translate:0 5px}}
+@keyframes car-arrive{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:translateX(0)}}
+@keyframes content-arrive{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
+@keyframes success-pop{0%{opacity:0;transform:scale(.6)}65%{opacity:1;transform:scale(1.1)}100%{opacity:1;transform:scale(1)}}
+@keyframes heart-pop{0%{transform:scale(.8)}50%{transform:scale(1.25)}100%{transform:scale(1)}}
+@keyframes estimate-mark{from{transform:translateX(100px);opacity:0}to{transform:translateX(0);opacity:1}}
+@keyframes ripple-expand{from{transform:scale(0);opacity:.18}to{transform:scale(1);opacity:0}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
