@@ -462,5 +462,45 @@
   {
     "file": "factory.webp",
     "error": "('Connection aborted.', ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None))"
+  },
+  {
+    "file": "pardis-0.webp",
+    "source": "https://www.gtpardis.ir/wp-content/uploads/2023/11/Asset-32x-1.png"
+  },
+  {
+    "file": "pardis-1.webp",
+    "source": "https://www.gtpardis.ir/wp-content/uploads/2025/08/100X70-Print-8.jpg"
+  },
+  {
+    "file": "pardis-2.webp",
+    "source": "https://www.gtpardis.ir/wp-content/uploads/2025/08/100X70-Print-10.png"
+  },
+  {
+    "file": "pardis-3.webp",
+    "source": "https://www.gtpardis.ir/wp-content/uploads/2025/08/Deymzar-bg-1-992x1024.png"
+  },
+  {
+    "file": "pardis-4.webp",
+    "source": "https://www.gtpardis.ir/wp-content/uploads/2025/08/ikasp-copy-820x1024.png"
+  },
+  {
+    "file": "way2pay-0.webp",
+    "source": "https://way2pay.ir/wp-content/uploads/shaparak-report-137-aban۲-1405.png"
+  },
+  {
+    "file": "way2pay-1.webp",
+    "source": "https://way2pay.ir/wp-content/uploads/shaparak-report-137-aban۲-1405-1024x576.png"
+  },
+  {
+    "file": "way2pay-2.webp",
+    "source": "https://way2pay.ir/wp-content/uploads/38th-banking-law-think-tank-session-bnpl-04-1024x576.jpg"
+  },
+  {
+    "file": "way2pay-3.webp",
+    "source": "https://way2pay.ir/wp-content/uploads/تصویر-داخلی-سایت-وایب3-1024x576.webp"
+  },
+  {
+    "file": "way2pay-4.webp",
+    "source": "https://way2pay.ir/wp-content/uploads/thursday-holiday-1024x576.webp"
   }
 ]

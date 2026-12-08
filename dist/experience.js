@@ -19,6 +19,14 @@ export function installExperience(){
  const schedule=()=>{if(!queued){queued=true;queueMicrotask(polish)}};
  for(const type of ['click','input','change','submit','keydown'])document.addEventListener(type,schedule,true);
  window.addEventListener('hashchange',schedule);
+ document.addEventListener('keydown',event=>{
+  if(event.key!=='Tab')return;
+  const dialog=document.querySelector('.x-modal');if(!dialog)return;
+  const fields=[...dialog.querySelectorAll('button,a[href],input:not([type=hidden]),select,textarea')].filter(el=>!el.disabled);
+  const first=fields[0],last=fields.at(-1);
+  if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus()}
+  else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus()}
+ });
  document.addEventListener('pointerdown',event=>{
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   const target=event.target.closest('button,.btn,.button,.open-demo');

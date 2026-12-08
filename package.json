@@ -1,1 +1,13 @@
-{"name":"demo-studio","version":"1.0.0","private":true,"type":"module","description":"Five independent Persian interactive website demos and presentation workspace","scripts":{"dev":"node server.mjs","prepare":"node prepare.mjs","test":"node test.mjs"}}
+{
+  "name": "asr-zohour-platform",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Hooshmandsazan Asr Zohour interactive company projects and platform demos",
+  "scripts": {
+    "dev": "node server.mjs",
+    "prepare": "node prepare.mjs",
+    "test": "node test.mjs",
+    "release": "python export-github.py"
+  }
+}

@@ -1,0 +1,13 @@
+import {strict as assert} from 'node:assert';
+import {moveItem,funnelTotal,completion,transitionRequest,slotAvailable,completeLesson,reportRows} from './dist/domain.js';
+import {githubLink} from './dist/hub-extra.js';
+const original=[{id:'a',stage:'todo',amount:25},{id:'b',stage:'done',amount:40}];
+assert.equal(moveItem(original,'a','done')[0].stage,'done');assert.equal(original[0].stage,'todo');assert.equal(completion(original),50);assert.equal(completion([]),0);assert.equal(funnelTotal(original),65);
+let request={id:'R1',stage:'new',history:[]};request=transitionRequest(request,'approve');assert.equal(request.stage,'review');request=transitionRequest(request,'approve');assert.equal(request.stage,'approved');assert.equal(transitionRequest(request,'approve'),request);request=transitionRequest(request,'archive');assert.equal(request.stage,'archived');assert.equal(transitionRequest(request,'return'),request);
+const bookings=[{service:'s1',date:'2026-12-10',time:'09:00',status:'confirmed'}];assert.equal(slotAvailable(bookings,'s1','2026-12-10','09:00'),false);assert.equal(slotAvailable(bookings,'s2','2026-12-10','09:00'),true);assert.equal(slotAvailable(bookings.map(x=>({...x,status:'cancelled'})),'s1','2026-12-10','09:00'),true);
+assert.equal(slotAvailable([{...bookings[0],specialist:'A'}],'s1','2026-12-10','09:00','B'),true);assert.equal(slotAvailable([{...bookings[0],specialist:'A'}],'s1','2026-12-10','09:00','A'),false);
+let progress={};progress=completeLesson(progress,'course',0);progress=completeLesson(progress,'course',0);progress=completeLesson(progress,'course',1);assert.deepEqual(progress.course.lessons,[0,1]);
+assert.equal(reportRows('sales').length,1);assert(reportRows('all','quarter').reduce((n,r)=>n+r.revenue,0)>reportRows('all','month').reduce((n,r)=>n+r.revenue,0));
+assert.equal(githubLink('Example-User','asr-zohour-platform'),'https://example-user.github.io/asr-zohour-platform/');assert.equal(githubLink('bad.user','demo'),null);assert.equal(githubLink('user','../bad/path'),null);
+assert.equal(githubLink('User','user.github.io'),'https://user.github.io/');assert.equal(githubLink('user','..'),null);
+console.log('Passed workflow, booking conflicts, lesson progression, board metrics and sharing URL tests');

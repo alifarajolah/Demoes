@@ -5,3 +5,5 @@
 .openai/source-state/
 node_modules/
 qa/
+.qa/
+!dist/assets/asr-zohour-github.zip
