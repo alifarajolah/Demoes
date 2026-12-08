@@ -7,19 +7,20 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: github-pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      artifact_id: ${{ steps.upload.outputs.artifact_id }}
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -33,11 +34,92 @@ jobs:
       - name: Validate platform
         run: node test.mjs
       - name: Configure Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
       - name: Upload website
-        uses: actions/upload-pages-artifact@v4
+        id: upload
+        uses: actions/upload-pages-artifact@v5
         with:
+          name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
           path: dist
-      - name: Deploy website
+          include-hidden-files: true
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      # Use the upload's ID directly to avoid the artifact-name listing race
+      - name: Deploy uploaded website
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/github-script@v8
+        env:
+          PAGES_ARTIFACT_ID: ${{ needs.build.outputs.artifact_id }}
+        with:
+          script: |
+            const artifactId = Number(process.env.PAGES_ARTIFACT_ID);
+            if (!Number.isSafeInteger(artifactId) || artifactId <= 0) {
+              throw new Error('The build did not return a valid Pages artifact ID');
+            }
+            const { owner, repo } = context.repo;
+            const oidcToken = await core.getIDToken();
+            core.setSecret(oidcToken);
+            const { data: deployment } = await github.request(
+              'POST /repos/{owner}/{repo}/pages/deployments',
+              {
+                owner, repo,
+                artifact_id: artifactId,
+                pages_build_version: context.sha,
+                oidc_token: oidcToken
+              }
+            );
+            const deploymentId = String(deployment.id || deployment.status_url?.split('/').pop() || context.sha);
+            const terminalErrors = new Set([
+              'deployment_failed', 'deployment_content_failed',
+              'deployment_cancelled', 'deployment_lost'
+            ]);
+            let published = false;
+            let readErrors = 0;
+            try {
+              for (let attempt = 0; attempt < 60; attempt++) {
+                let result;
+                try {
+                  result = await github.request(
+                    'GET /repos/{owner}/{repo}/pages/deployments/{deployment_id}',
+                    { owner, repo, deployment_id: deploymentId }
+                  );
+                  readErrors = 0;
+                } catch (error) {
+                  if ([401, 403].includes(error.status) || ++readErrors > 5) throw error;
+                  core.warning('Deployment status is temporarily unavailable; checking again');
+                  await new Promise(resolve => setTimeout(resolve, 5000));
+                  continue;
+                }
+                const status = result.data.status;
+                core.info(`Pages deployment status: ${status}`);
+                if (status === 'succeed') {
+                  published = true;
+                  core.setOutput('page_url', deployment.page_url);
+                  return;
+                }
+                if (terminalErrors.has(status)) throw new Error(`Pages deployment failed: ${status}`);
+                await new Promise(resolve => setTimeout(resolve, 5000));
+              }
+              throw new Error('Timed out waiting for the Pages deployment');
+            } finally {
+              if (!published) {
+                try {
+                  await github.request(
+                    'POST /repos/{owner}/{repo}/pages/deployments/{deployment_id}/cancel',
+                    { owner, repo, deployment_id: deploymentId }
+                  );
+                } catch {
+                  core.warning('The deployment could not be cancelled; check its status in Pages');
+                }
+              }
+            }
